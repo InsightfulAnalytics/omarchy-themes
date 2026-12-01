@@ -25,6 +25,7 @@ import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _sec
+import readability
 
 
 def fail(msg):
@@ -41,6 +42,10 @@ def try_download(base, rel, dest_dir, name, kind):
     try:
         if kind == "toml":
             data = _sec.http_get(url, _sec.BYTE_LIMIT_TOML)
+            _sec.validate_toml(data)
+            # Lift dim/low-contrast text colors to readable minimums, then
+            # check the rewrite is still a valid theme before it is written.
+            data, _lifted = readability.lift_bytes(data)
             _sec.validate_toml(data)
         elif kind == "image":
             data = _sec.http_get(url, _sec.BYTE_LIMIT_MEDIA)

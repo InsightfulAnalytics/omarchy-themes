@@ -15,6 +15,7 @@ Browse, search and preview like on the website, then apply any variant as a nati
 - **4× grid** of thumbnails (throttled, async) with palette dots
 - **Detail**: large preview + extracted palette + tags + 5 variants with 16-color ANSI ramps → **Apply** per variant
 - **One-click apply**: `bin/apply-theme.py` fetches `colors.toml` and the wallpaper from `wallpapers.hel1.your-objectstorage.com`, writes atomically to `~/.config/omarchy/themes/<slug>/` (`colors.toml` + `backgrounds/<img>`), then `omarchy theme set <slug>`. Re-apply is idempotent. If the theme background is private (403) it falls back to the original wallpaper automatically.
+- **Readable text**: on apply, `bin/readability.py` lifts any text color below 4.5:1 against the background (dim text such as `muted` and ANSI `color8`: 3:1) in lightness only, so hues stay as generated. Run it on an installed theme with `python3 bin/readability.py ~/.config/omarchy/themes/<slug>/colors.toml`, then `omarchy theme set <slug>`.
 - **Tooltips**: hover any button (shuffle, refresh, reset, Theme/Wallpaper, AUTO intervals, apply) for a hint (`PanelToolTip`).
 
 ## Install
